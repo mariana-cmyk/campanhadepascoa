@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Páscoa Revolução Automóveis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .card-gradient-1 { background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%); }
+        .card-gradient-2 { background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%); }
+        .glass { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); }
+        .tab-active { border-bottom: 3px solid #6366f1; color: #6366f1; font-weight: 600; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-slate-900 text-white p-6 shadow-lg">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="bg-indigo-600 p-2 rounded-lg">
+                    <i data-lucide="car" class="w-8 h-8 text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold tracking-tight">Revolução Automóveis</h1>
+                    <p class="text-indigo-300 text-sm">Campanha de Páscoa 2024</p>
+                </div>
+            </div>
+            <div class="mt-4 md:mt-0 flex gap-4">
+                <span class="bg-green-500/20 text-green-400 px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1 border border-green-500/30">
+                    <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span> Campanhas Ativas
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+        
+        <!-- Navigation Tabs -->
+        <div class="flex border-b border-gray-200 mb-8 overflow-x-auto whitespace-nowrap">
+            <button onclick="switchTab('roteiro1')" id="tab-roteiro1" class="px-6 py-3 tab-active transition-all">Roteiro 1: Caça ao Tesouro</button>
+            <button onclick="switchTab('roteiro2')" id="tab-roteiro2" class="px-6 py-3 text-gray-500 hover:text-indigo-600 transition-all">Roteiro 2: Upgrade de Páscoa</button>
+            <button onclick="switchTab('plano')" id="tab-plano" class="px-6 py-3 text-gray-500 hover:text-indigo-600 transition-all">Plano de Ação Estruturado</button>
+        </div>
+
+        <!-- SEÇÃO: ROTEIRO 1 -->
+        <section id="content-roteiro1" class="block">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <!-- Marketing -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                    <div class="flex items-center gap-3 mb-4 text-indigo-600">
+                        <i data-lucide="megaphone" class="w-6 h-6"></i>
+                        <h3 class="font-bold text-lg uppercase tracking-wider">Marketing</h3>
+                    </div>
+                    <ul class="space-y-3 text-sm leading-relaxed">
+                        <li class="flex gap-2"><strong>Conceito:</strong> "Não procure ovos, procure a chave do seu carro novo."</li>
+                        <li class="flex gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500 shrink-0"></i> Teasers com "Ovos Dourados" no estoque.</li>
+                        <li class="flex gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500 shrink-0"></i> Identidade Visual: Tons pastéis + Coelhos de óculos escuros.</li>
+                    </ul>
+                </div>
+                <!-- Comercial -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                    <div class="flex items-center gap-3 mb-4 text-orange-600">
+                        <i data-lucide="trending-up" class="w-6 h-6"></i>
+                        <h3 class="font-bold text-lg uppercase tracking-wider">Comercial</h3>
+                    </div>
+                    <ul class="space-y-3 text-sm leading-relaxed">
+                        <li class="flex gap-2"><strong>Ação:</strong> Test-Drive Premiado (Sorteio de descontos no final).</li>
+                        <li class="flex gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500 shrink-0"></i> Descontos extra de R$ 500 a R$ 2.000.</li>
+                        <li class="flex gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500 shrink-0"></i> Argumento: Viagem segura em família no feriado.</li>
+                    </ul>
+                </div>
+                <!-- Operacional -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                    <div class="flex items-center gap-3 mb-4 text-blue-600">
+                        <i data-lucide="settings" class="w-6 h-6"></i>
+                        <h3 class="font-bold text-lg uppercase tracking-wider">Operacional</h3>
+                    </div>
+                    <ul class="space-y-3 text-sm leading-relaxed">
+                        <li class="flex gap-2"><strong>Pátio:</strong> Adesivos "Oferta de Páscoa" no para-brisa.</li>
+                        <li class="flex gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500 shrink-0"></i> Brinde: Ovo personalizado no banco do passageiro na entrega.</li>
+                    </ul>
+                </div>
+                <!-- Administrativo -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                    <div class="flex items-center gap-3 mb-4 text-slate-600">
+                        <i data-lucide="file-text" class="w-6 h-6"></i>
+                        <h3 class="font-bold text-lg uppercase tracking-wider">Adm / Financ</h3>
+                    </div>
+                    <ul class="space-y-3 text-sm leading-relaxed">
+                        <li class="flex gap-2"><strong>Agilidade:</strong> Faturamento em regime de urgência (viagem).</li>
+                        <li class="flex gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500 shrink-0"></i> Parceria com despachante para plantão de transferência.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Banner Dica de Ouro -->
+            <div class="card-gradient-1 p-8 rounded-3xl text-white flex flex-col md:flex-row items-center justify-between shadow-xl">
+                <div class="mb-6 md:mb-0">
+                    <h2 class="text-3xl font-black mb-2 flex items-center gap-2">
+                        <i data-lucide="zap" class="w-8 h-8 fill-yellow-400 text-yellow-400"></i> SÁBADO DE ALELUIA DAS OFERTAS
+                    </h2>
+                    <p class="text-indigo-100 text-lg">Evento presencial com pipoca, música e senso de urgência absurdo.</p>
+                </div>
+                <div class="bg-white/20 p-4 rounded-2xl backdrop-blur-md border border-white/30 text-center">
+                    <p class="text-sm font-semibold uppercase tracking-widest mb-1">Próxima Oferta expira em:</p>
+                    <div class="text-4xl font-mono font-bold" id="timer">45:12</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: ROTEIRO 2 -->
+        <section id="content-roteiro2" class="hidden">
+            <div class="bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-r-2xl mb-8 flex items-start gap-4">
+                <i data-lucide="users" class="w-8 h-8 text-indigo-500"></i>
+                <div>
+                    <h2 class="text-xl font-bold text-indigo-900">Foco: Clientes da Base & Pós-Venda</h2>
+                    <p class="text-indigo-700">Estratégia para gerar recompra e renovação de frota.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+                        <h4 class="font-bold text-gray-400 uppercase text-xs tracking-widest mb-4">Ação de Chamariz</h4>
+                        <div class="flex items-center gap-4">
+                            <div class="bg-green-100 p-3 rounded-full text-green-600"><i data-lucide="mail"></i></div>
+                            <div>
+                                <p class="font-semibold">Campanha WhatsApp/E-mail</p>
+                                <p class="text-sm text-gray-500">Oferta de Supervalorização: 100% da Tabela FIPE no usado.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+                        <h4 class="font-bold text-gray-400 uppercase text-xs tracking-widest mb-4">Condição Comercial</h4>
+                        <div class="flex items-center gap-4">
+                            <div class="bg-purple-100 p-3 rounded-full text-purple-600"><i data-lucide="calendar"></i></div>
+                            <div>
+                                <p class="font-semibold">Carência Especial</p>
+                                <p class="text-sm text-gray-500">60 dias para a 1ª parcela. "Comece a pagar só depois do chocolate".</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-200 flex flex-col justify-center">
+                    <h3 class="text-2xl font-bold mb-6 flex items-center gap-2 text-indigo-600">
+                        <i data-lucide="award"></i> Diferencial Público Alvo
+                    </h3>
+                    <div class="p-6 bg-slate-50 rounded-xl border-2 border-dashed border-indigo-200">
+                        <p class="text-gray-700 font-medium mb-4 italic">"Foco total em militares e funcionários públicos."</p>
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-2 text-sm"><i data-lucide="shield-check" class="text-indigo-600 w-4 h-4"></i> Pré-aprovação de crédito imediata.</div>
+                            <div class="flex items-center gap-2 text-sm"><i data-lucide="shield-check" class="text-indigo-600 w-4 h-4"></i> Taxas diferenciadas junto aos bancos parceiros.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: PLANO DE AÇÃO -->
+        <section id="content-plano" class="hidden">
+            <div class="bg-white rounded-3xl shadow-lg border border-gray-200 overflow-hidden">
+                <div class="p-6 bg-slate-900 text-white flex justify-between items-center">
+                    <h3 class="text-xl font-bold">Cronograma de Implementação</h3>
+                    <span class="text-sm text-slate-400">Pilar por Pilar</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-gray-200">
+                                <th class="p-4 font-semibold text-gray-600">Setor</th>
+                                <th class="p-4 font-semibold text-gray-600">Ação de Páscoa</th>
+                                <th class="p-4 font-semibold text-gray-600">Prazo</th>
+                                <th class="p-4 font-semibold text-gray-600">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <tr>
+                                <td class="p-4 font-medium text-indigo-600">Marketing</td>
+                                <td class="p-4">Produção de vídeos "unboxing" com brindes de páscoa.</td>
+                                <td class="p-4">15 dias antes</td>
+                                <td class="p-4"><span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-xs font-bold">EM PRODUÇÃO</span></td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-indigo-600">Marketing</td>
+                                <td class="p-4">Tráfego pago focado em raio de 15km da loja.</td>
+                                <td class="p-4">10 dias antes</td>
+                                <td class="p-4"><span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-bold">AGENDADO</span></td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-orange-600">Comercial</td>
+                                <td class="p-4">Treinamento de abordagem e meta "Venda Expressa".</td>
+                                <td class="p-4">7 dias antes</td>
+                                <td class="p-4"><span class="bg-gray-100 text-gray-500 px-3 py-1 rounded-full text-xs font-bold">PENDENTE</span></td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-blue-600">Operacional</td>
+                                <td class="p-4">Compra de brindes (Ovos e Kits de Viagem).</td>
+                                <td class="p-4">10 dias antes</td>
+                                <td class="p-4"><span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-bold">CONCLUÍDO</span></td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-slate-600">Adm/Financ.</td>
+                                <td class="p-4">Negociação com bancos para taxas reduzidas (Militares/Públicos).</td>
+                                <td class="p-4">20 dias antes</td>
+                                <td class="p-4"><span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-bold">CONCLUÍDO</span></td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-slate-600">Adm/Financ.</td>
+                                <td class="p-4">Plantão de assinatura de contratos na quinta-feira santa.</td>
+                                <td class="p-4">Semana Páscoa</td>
+                                <td class="p-4"><span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-bold">AGENDADO</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="mt-12 py-8 bg-gray-100 border-t border-gray-200 text-center">
+        <p class="text-gray-500 text-sm italic">"O fechamento do negócio é o seu presente." - Revolução Automóveis 2024</p>
+    </footer>
+
+    <script>
+        // Inicializa os ícones Lucide
+        lucide.createIcons();
+
+        // Troca de abas
+        function switchTab(tabId) {
+            // Esconde todas as seções
+            document.querySelectorAll('section').forEach(section => section.classList.add('hidden'));
+            document.querySelectorAll('section').forEach(section => section.classList.remove('block'));
+            
+            // Remove estilo ativo de todas as abas
+            document.querySelectorAll('button[id^="tab-"]').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('text-gray-500');
+            });
+
+            // Mostra seção selecionada
+            const selectedContent = document.getElementById('content-' + tabId);
+            selectedContent.classList.remove('hidden');
+            selectedContent.classList.add('block');
+
+            // Ativa aba selecionada
+            const activeTab = document.getElementById('tab-' + tabId);
+            activeTab.classList.add('tab-active');
+            activeTab.classList.remove('text-gray-500');
+        }
+
+        // Timer Simulado
+        function startTimer() {
+            let minutes = 45;
+            let seconds = 12;
+            const display = document.getElementById('timer');
+
+            setInterval(() => {
+                seconds--;
+                if (seconds < 0) {
+                    seconds = 59;
+                    minutes--;
+                }
+                if (minutes < 0) {
+                    minutes = 59;
+                }
+                display.innerText = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        window.onload = startTimer;
+    </script>
+</body>
+</html>
